@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าแรก | Portfolio ณัฎฐธิดา ญาติรักษ์</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#0E2347', navy:'#1B3A6B', mist:'#F4F7FB', sky:'#DCE8F7', gold:'#C9962B' },
+  fontFamily: { sans:['"IBM Plex Sans Thai"','sans-serif'], serif:['"Noto Serif Thai"','serif'] }
+}}}
+</script>
+<style>
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #C9962B;outline-offset:2px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="font-sans text-ink bg-mist antialiased">
+
+<!-- ===== NAVBAR (เหมือนกันทุกหน้า) ===== -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sky">
+  <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between" aria-label="เมนูหลัก">
+    <a href="index.html" class="font-serif font-bold text-lg text-ink">ณัฎฐธิดา ญาติรักษ์</a>
+    <button id="menuBtn" class="md:hidden p-2 rounded-md hover:bg-sky" aria-label="เปิด/ปิดเมนู" aria-expanded="false" aria-controls="menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <ul id="menu" class="hidden md:flex flex-col md:flex-row absolute md:static top-16 left-0 right-0 bg-white md:bg-transparent border-b md:border-0 border-sky px-4 pb-3 pt-1 md:p-0 gap-1">
+      <li><a href="index.html" aria-current="page" class="block px-3 py-2 rounded-md bg-ink text-white font-medium">หน้าแรก</a></li>
+      <li><a href="about.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">ประวัติ</a></li>
+      <li><a href="projects.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">ผลงาน</a></li>
+      <li><a href="activities.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">กิจกรรม</a></li>
+      <li><a href="contact.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">ติดต่อ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="bg-ink text-white">
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-[1.2fr_1fr] gap-12 items-center">
+      <div>
+        <p class="text-sky/80">Portfolio เพื่อประกอบการสมัครเข้าศึกษาต่อ</p>
+        <h1 class="font-serif font-bold text-4xl sm:text-5xl md:text-6xl leading-tight mt-3">ณัฎฐธิดา<br>ญาติรักษ์</h1>
+        <p class="mt-5 text-lg">นักเรียนโรงเรียนเตรียมอุดมศึกษาพัฒนาการรัชดา</p>
+        <p class="mt-1 text-white/80">คณะ/สาขาเป้าหมาย: [ชื่อคณะ/สาขาเป้าหมาย]</p>
+        <p class="mt-5 max-w-prose text-white/80 leading-relaxed">สวัสดีค่ะ ดิฉันรวบรวมโครงงาน กิจกรรม และเกียรติบัตรที่ผ่านมาไว้ในเว็บไซต์นี้ เพื่อให้คณะกรรมการเห็นภาพการเรียนรู้และความตั้งใจของดิฉันได้ชัดเจนที่สุด</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="projects.html" class="px-6 py-3 rounded-md bg-gold text-ink font-semibold hover:bg-white">ดูผลงาน</a>
+          <a href="contact.html" class="px-6 py-3 rounded-md border border-white/60 hover:bg-white hover:text-ink">ติดต่อฉัน</a>
+        </div>
+      </div>
+      <div class="justify-self-center md:justify-self-end">
+        <div class="relative">
+          <div class="absolute -inset-3 translate-x-3 translate-y-3 rounded-t-[999px] border-2 border-gold" aria-hidden="true"></div>
+          <img data-img="H1" src="image/S__51101707.jpg" alt="รูปโปรไฟล์ ณัฎฐธิดา ญาติรักษ์" class="relative w-64 sm:w-72 md:w-80 aspect-[4/5] object-cover rounded-t-[999px] bg-navy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ผลงานเด่น ===== -->
+  <section class="max-w-6xl mx-auto px-4 mt-16">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="font-serif font-bold text-2xl md:text-3xl">ผลงานเด่น</h2>
+      <a href="projects.html" class="text-navy underline underline-offset-4 hover:text-gold">ดูผลงานทั้งหมด</a>
+    </div>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+      <a href="projects.html" class="block bg-white rounded-xl overflow-hidden border border-sky hover:border-navy">
+        <img data-img="P1" loading="lazy" src="https://picsum.photos/seed/natt-p1/1200/800" alt="หน้าปกโครงงานสารสกัดเปลือกส้มโอ" class="w-full aspect-video object-cover">
+        <div class="p-4">
+          <p class="text-sm text-navy/70">วิชาการ</p>
+          <h3 class="font-semibold mt-1">สารสกัดเปลือกส้มโอกับการยับยั้งเชื้อรา</h3>
+          <p class="text-sm mt-2 text-ink/70">โครงงานวิทยาศาสตร์ที่ทดลองใช้วัสดุเหลือใช้จากครัวเรือนทดแทนสารเคมี</p>
+        </div>
+      </a>
+      <a href="projects.html" class="block bg-white rounded-xl overflow-hidden border border-sky hover:border-navy">
+        <img data-img="P2" loading="lazy" src="https://picsum.photos/seed/natt-p2/1200/800" alt="หน้าปกงานวิจัยพฤติกรรมการใช้โซเชียลมีเดีย" class="w-full aspect-video object-cover">
+        <div class="p-4">
+          <p class="text-sm text-navy/70">วิชาการ</p>
+          <h3 class="font-semibold mt-1">พฤติกรรมการใช้โซเชียลมีเดียของนักเรียน ม.ปลาย</h3>
+          <p class="text-sm mt-2 text-ink/70">งานวิจัยสังคมศึกษา เก็บแบบสอบถามจากนักเรียน 200 คน</p>
+        </div>
+      </a>
+      <a href="projects.html" class="block bg-white rounded-xl overflow-hidden border border-sky hover:border-navy">
+        <img data-img="P3" loading="lazy" src="https://picsum.photos/seed/natt-p3/1200/800" alt="โปสเตอร์รณรงค์ลดขยะพลาสติก" class="w-full aspect-video object-cover">
+        <div class="p-4">
+          <p class="text-sm text-navy/70">กิจกรรม/สร้างสรรค์</p>
+          <h3 class="font-semibold mt-1">ชุดโปสเตอร์รณรงค์ลดขยะพลาสติก</h3>
+          <p class="text-sm mt-2 text-ink/70">ออกแบบสื่อรณรงค์ในโรงเรียนและเผยแพร่ผ่านโซเชียลมีเดีย</p>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER (เหมือนกันทุกหน้า) ===== -->
+<footer class="bg-ink text-white/80 mt-20">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid gap-6 md:grid-cols-3 text-sm">
+    <div>
+      <p class="font-serif text-white text-lg font-bold">ณัฎฐธิดา ญาติรักษ์</p>
+      <p class="mt-1">โรงเรียนเตรียมอุดมศึกษาพัฒนาการรัชดา</p>
+    </div>
+    <ul class="grid grid-cols-2 gap-1 content-start">
+      <li><a class="hover:text-gold" href="index.html">หน้าแรก</a></li>
+      <li><a class="hover:text-gold" href="about.html">ประวัติ</a></li>
+      <li><a class="hover:text-gold" href="projects.html">ผลงาน</a></li>
+      <li><a class="hover:text-gold" href="activities.html">กิจกรรม</a></li>
+      <li><a class="hover:text-gold" href="contact.html">ติดต่อ</a></li>
+    </ul>
+    <p class="md:text-right">Portfolio เพื่อประกอบการสมัครเข้าศึกษาต่อ<br>© 2569 ณัฎฐธิดา ญาติรักษ์</p>
+  </div>
+</footer>
+
+<script>
+const mb = document.getElementById('menuBtn'), mn = document.getElementById('menu');
+mb.addEventListener('click', () => { const hidden = mn.classList.toggle('hidden'); mb.setAttribute('aria-expanded', String(!hidden)); });
+</script>
+</body>
+</html>

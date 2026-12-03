@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผลงานและโครงงาน | Portfolio ณัฎฐธิดา ญาติรักษ์</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#0E2347', navy:'#1B3A6B', mist:'#F4F7FB', sky:'#DCE8F7', gold:'#C9962B' },
+  fontFamily: { sans:['"IBM Plex Sans Thai"','sans-serif'], serif:['"Noto Serif Thai"','serif'] }
+}}}
+</script>
+<style>
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #C9962B;outline-offset:2px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="font-sans text-ink bg-mist antialiased">
+
+<!-- ===== NAVBAR (เหมือนกันทุกหน้า) ===== -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sky">
+  <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between" aria-label="เมนูหลัก">
+    <a href="index.html" class="font-serif font-bold text-lg text-ink">ณัฎฐธิดา ญาติรักษ์</a>
+    <button id="menuBtn" class="md:hidden p-2 rounded-md hover:bg-sky" aria-label="เปิด/ปิดเมนู" aria-expanded="false" aria-controls="menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <ul id="menu" class="hidden md:flex flex-col md:flex-row absolute md:static top-16 left-0 right-0 bg-white md:bg-transparent border-b md:border-0 border-sky px-4 pb-3 pt-1 md:p-0 gap-1">
+      <li><a href="index.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">หน้าแรก</a></li>
+      <li><a href="about.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">ประวัติ</a></li>
+      <li><a href="projects.html" aria-current="page" class="block px-3 py-2 rounded-md bg-ink text-white font-medium">ผลงาน</a></li>
+      <li><a href="activities.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">กิจกรรม</a></li>
+      <li><a href="contact.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">ติดต่อ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 pt-12">
+  <h1 class="font-serif font-bold text-3xl md:text-4xl">ผลงานและโครงงาน</h1>
+  <p class="mt-3 max-w-prose text-ink/70">เลือกหมวดหมู่เพื่อกรองผลงาน และกด “ดูรายละเอียด” เพื่อดูภาพขนาดใหญ่และข้อมูลเพิ่มเติม</p>
+
+  <!-- ปุ่มกรองหมวดหมู่ -->
+  <div id="filters" class="mt-6 flex flex-wrap gap-2" role="group" aria-label="กรองผลงานตามหมวดหมู่">
+    <button type="button" data-cat="ทั้งหมด" class="px-4 py-2 rounded-full border">ทั้งหมด</button>
+    <button type="button" data-cat="วิชาการ" class="px-4 py-2 rounded-full border">วิชาการ</button>
+    <button type="button" data-cat="กิจกรรม/สร้างสรรค์" class="px-4 py-2 rounded-full border">กิจกรรม/สร้างสรรค์</button>
+  </div>
+
+  <!-- Grid การ์ดผลงาน (สร้างจากข้อมูลใน JavaScript ด้านล่าง) -->
+  <div id="grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+</main>
+
+<!-- ===== MODAL ===== -->
+<div id="modal" class="hidden fixed inset-0 z-50 bg-ink/80 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="relative max-w-3xl mx-auto my-6 bg-white rounded-xl overflow-hidden">
+    <button id="mClose" type="button" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-xl leading-none" aria-label="ปิดหน้าต่าง">✕</button>
+    <img id="mImg" src="" alt="" class="w-full aspect-video object-cover bg-sky">
+    <div class="p-6 md:p-8">
+      <p id="mCat" class="text-sm text-navy/70"></p>
+      <h2 id="mTitle" class="font-serif font-bold text-2xl mt-1"></h2>
+      <p id="mDetail" class="mt-4 leading-relaxed text-ink/80"></p>
+      <dl class="mt-5 grid grid-cols-[90px_1fr] gap-y-2 text-sm border-t border-sky pt-4">
+        <dt class="text-navy/70">บทบาท</dt><dd id="mRole"></dd>
+        <dt class="text-navy/70">ระยะเวลา</dt><dd id="mPeriod"></dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER (เหมือนกันทุกหน้า) ===== -->
+<footer class="bg-ink text-white/80 mt-20">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid gap-6 md:grid-cols-3 text-sm">
+    <div>
+      <p class="font-serif text-white text-lg font-bold">ณัฎฐธิดา ญาติรักษ์</p>
+      <p class="mt-1">โรงเรียนเตรียมอุดมศึกษาพัฒนาการรัชดา</p>
+    </div>
+    <ul class="grid grid-cols-2 gap-1 content-start">
+      <li><a class="hover:text-gold" href="index.html">หน้าแรก</a></li>
+      <li><a class="hover:text-gold" href="about.html">ประวัติ</a></li>
+      <li><a class="hover:text-gold" href="projects.html">ผลงาน</a></li>
+      <li><a class="hover:text-gold" href="activities.html">กิจกรรม</a></li>
+      <li><a class="hover:text-gold" href="contact.html">ติดต่อ</a></li>
+    </ul>
+    <p class="md:text-right">Portfolio เพื่อประกอบการสมัครเข้าศึกษาต่อ<br>© 2569 ณัฎฐธิดา ญาติรักษ์</p>
+  </div>
+</footer>
+
+<script>
+const mb = document.getElementById('menuBtn'), mn = document.getElementById('menu');
+mb.addEventListener('click', () => { const hidden = mn.classList.toggle('hidden'); mb.setAttribute('aria-expanded', String(!hidden)); });
+
+/* ===== ข้อมูลผลงาน: แก้ไขชื่อ รายละเอียด และรูป (img) ได้ที่นี่ที่เดียว ===== */
+const projects = [
+  { id:'P1', cat:'วิชาการ', title:'สารสกัดเปลือกส้มโอกับการยับยั้งเชื้อรา',
+    summary:'โครงงานวิทยาศาสตร์ที่ทดลองใช้วัสดุเหลือใช้จากครัวเรือนทดแทนสารเคมี',
+    detail:'ทดลองสกัดสารจากเปลือกส้มโอด้วยเอทานอลที่ความเข้มข้นต่างกัน แล้วทดสอบการยับยั้งการเจริญของเชื้อราบนขนมปัง พบว่าความเข้มข้นระดับกลางให้ผลดีที่สุดเมื่อเทียบกับกลุ่มควบคุม',
+    role:'หัวหน้าโครงการ ออกแบบการทดลองและเขียนรายงาน', period:'มิถุนายน – ตุลาคม 25XX',
+    img:'https://picsum.photos/seed/natt-p1/1200/800' },
+  { id:'P2', cat:'วิชาการ', title:'พฤติกรรมการใช้โซเชียลมีเดียของนักเรียน ม.ปลาย',
+    summary:'งานวิจัยสังคมศึกษา เก็บแบบสอบถามจากนักเรียน 200 คน',
+    detail:'สำรวจเวลาและวัตถุประสงค์ในการใช้โซเชียลมีเดียของนักเรียนมัธยมปลาย วิเคราะห์ความสัมพันธ์กับเวลานอนและผลการเรียน แล้วนำเสนอข้อเสนอแนะต่อทางโรงเรียน',
+    role:'ผู้วิเคราะห์ข้อมูลและผู้นำเสนอ', period:'กรกฎาคม – กันยายน 25XX',
+    img:'https://picsum.photos/seed/natt-p2/1200/800' },
+  { id:'P3', cat:'กิจกรรม/สร้างสรรค์', title:'ชุดโปสเตอร์รณรงค์ลดขยะพลาสติก',
+    summary:'ออกแบบสื่อรณรงค์ในโรงเรียนและเผยแพร่ผ่านโซเชียลมีเดีย',
+    detail:'ออกแบบโปสเตอร์ชุด 4 แบบ ติดตั้งตามจุดทิ้งขยะของโรงเรียน พร้อมโพสต์ลงโซเชียลมีเดีย หลังรณรงค์พบว่าปริมาณขยะพลาสติกในโรงอาหารลดลงอย่างเห็นได้ชัด',
+    role:'นักออกแบบและผู้ประสานงานทีม', period:'สิงหาคม 25XX',
+    img:'https://picsum.photos/seed/natt-p3/1200/800' },
+  { id:'P4', cat:'วิชาการ', title:'วิเคราะห์สถิติค่าฝุ่น PM2.5 ในกรุงเทพฯ',
+    summary:'โครงงานคณิตศาสตร์ที่ใช้ข้อมูลเปิดของภาครัฐ',
+    detail:'รวบรวมข้อมูลค่า PM2.5 รายวันย้อนหลัง 3 ปี ใช้สถิติเบื้องต้นและกราฟแสดงแนวโน้มตามฤดูกาล เพื่อชี้ช่วงเวลาที่ควรระวังเป็นพิเศษ',
+    role:'ผู้จัดการข้อมูลและผู้สร้างกราฟ', period:'พฤศจิกายน 25XX – มกราคม 25XX',
+    img:'https://picsum.photos/seed/natt-p4/1200/800' },
+  { id:'P5', cat:'กิจกรรม/สร้างสรรค์', title:'สารคดีสั้น “เสียงจากชุมชนริมคลอง”',
+    summary:'ภาพยนตร์สารคดีความยาว 8 นาทีเกี่ยวกับวิถีชีวิตชุมชน',
+    detail:'สัมภาษณ์ผู้อาศัยในชุมชนริมคลอง ถ่ายทำ ตัดต่อ และเขียนบทบรรยายด้วยตนเอง นำไปฉายในงานนิทรรศการของโรงเรียน',
+    role:'ผู้กำกับและบรรณาธิการ', period:'ธันวาคม 25XX – กุมภาพันธ์ 25XX',
+    img:'https://picsum.photos/seed/natt-p5/1200/800' },
+  { id:'P6', cat:'กิจกรรม/สร้างสรรค์', title:'หนังสือภาพนิทานสองภาษา',
+    summary:'เขียนและวาดภาพประกอบนิทานไทย–อังกฤษสำหรับเด็กเล็ก',
+    detail:'แต่งนิทานเรื่องสั้นเกี่ยวกับการแบ่งปัน พร้อมวาดภาพประกอบและแปลเป็นภาษาอังกฤษ พิมพ์เป็นเล่มและบริจาคให้ห้องสมุดเด็กในชุมชน',
+    role:'ผู้เขียน นักวาด และผู้แปล', period:'มีนาคม – พฤษภาคม 25XX',
+    img:'https://picsum.photos/seed/natt-p6/1200/800' }
+];
+
+const grid = document.getElementById('grid');
+const filterBtns = document.querySelectorAll('#filters button');
+let current = 'ทั้งหมด';
+
+function render() {
+  const list = projects.filter(p => current === 'ทั้งหมด' || p.cat === current);
+  grid.innerHTML = list.map(p => `
+    <article class="flex flex-col bg-white border border-sky rounded-xl overflow-hidden">
+      <img data-img="${p.id}" loading="lazy" src="${p.img}" alt="หน้าปกผลงาน ${p.title}" class="w-full aspect-video object-cover">
+      <div class="p-4 flex flex-col flex-1">
+        <p class="text-sm text-navy/70">${p.cat}</p>
+        <h2 class="font-semibold mt-1">${p.title}</h2>
+        <p class="text-sm mt-2 text-ink/70 flex-1">${p.summary}</p>
+        <button type="button" data-id="${p.id}" class="mt-4 self-start px-4 py-2 rounded-md bg-ink text-white text-sm hover:bg-navy">ดูรายละเอียด</button>
+      </div>
+    </article>`).join('');
+}
+
+function setFilter(cat) {
+  current = cat;
+  filterBtns.forEach(b => {
+    const on = b.dataset.cat === cat;
+    b.setAttribute('aria-pressed', String(on));
+    b.classList.toggle('bg-ink', on);
+    b.classList.toggle('text-white', on);
+    b.classList.toggle('border-ink', on);
+    b.classList.toggle('bg-white', !on);
+    b.classList.toggle('text-navy', !on);
+    b.classList.toggle('border-sky', !on);
+  });
+  render();
+}
+filterBtns.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.cat)));
+
+/* ===== Modal ===== */
+const modal = document.getElementById('modal'), mClose = document.getElementById('mClose');
+let lastFocus = null;
+
+function openModal(id) {
+  const p = projects.find(x => x.id === id);
+  if (!p) return;
+  lastFocus = document.activeElement;
+  document.getElementById('mImg').src = p.img;
+  document.getElementById('mImg').alt = 'ภาพประกอบผลงาน ' + p.title;
+  document.getElementById('mCat').textContent = p.cat;
+  document.getElementById('mTitle').textContent = p.title;
+  document.getElementById('mDetail').textContent = p.detail;
+  document.getElementById('mRole').textContent = p.role;
+  document.getElementById('mPeriod').textContent = p.period;
+  modal.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+  mClose.focus();
+}
+function closeModal() {
+  modal.classList.add('hidden');
+  document.body.classList.remove('overflow-hidden');
+  if (lastFocus) lastFocus.focus();
+}
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-id]');
+  if (btn) openModal(btn.dataset.id);
+});
+mClose.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+setFilter('ทั้งหมด');
+</script>
+</body>
+</html>

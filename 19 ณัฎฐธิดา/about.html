@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ประวัติส่วนตัว | Portfolio ณัฎฐธิดา ญาติรักษ์</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#0E2347', navy:'#1B3A6B', mist:'#F4F7FB', sky:'#DCE8F7', gold:'#C9962B' },
+  fontFamily: { sans:['"IBM Plex Sans Thai"','sans-serif'], serif:['"Noto Serif Thai"','serif'] }
+}}}
+</script>
+<style>
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #C9962B;outline-offset:2px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="font-sans text-ink bg-mist antialiased">
+
+<!-- ===== NAVBAR (เหมือนกันทุกหน้า) ===== -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sky">
+  <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between" aria-label="เมนูหลัก">
+    <a href="index.html" class="font-serif font-bold text-lg text-ink">ณัฎฐธิดา ญาติรักษ์</a>
+    <button id="menuBtn" class="md:hidden p-2 rounded-md hover:bg-sky" aria-label="เปิด/ปิดเมนู" aria-expanded="false" aria-controls="menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <ul id="menu" class="hidden md:flex flex-col md:flex-row absolute md:static top-16 left-0 right-0 bg-white md:bg-transparent border-b md:border-0 border-sky px-4 pb-3 pt-1 md:p-0 gap-1">
+      <li><a href="index.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">หน้าแรก</a></li>
+      <li><a href="about.html" aria-current="page" class="block px-3 py-2 rounded-md bg-ink text-white font-medium">ประวัติ</a></li>
+      <li><a href="projects.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">ผลงาน</a></li>
+      <li><a href="activities.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">กิจกรรม</a></li>
+      <li><a href="contact.html" class="block px-3 py-2 rounded-md text-navy hover:bg-sky">ติดต่อ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 pt-12">
+  <!-- ===== ข้อมูลส่วนตัว ===== -->
+  <section class="grid md:grid-cols-[320px_1fr] gap-10 items-start">
+    <div class="justify-self-center md:justify-self-start">
+      <div class="relative">
+        <div class="absolute -inset-3 translate-x-3 translate-y-3 rounded-t-[999px] border-2 border-gold" aria-hidden="true"></div>
+        <img data-img="A1" src="https://picsum.photos/seed/natt-a1/800/1000" alt="ภาพบรรยากาศการเรียนของ ณัฎฐธิดา" class="relative w-72 md:w-80 aspect-[4/5] object-cover rounded-t-[999px] bg-navy">
+      </div>
+    </div>
+    <div>
+      <h1 class="font-serif font-bold text-3xl md:text-4xl">ประวัติส่วนตัว</h1>
+      <dl class="mt-6 grid sm:grid-cols-[170px_1fr] gap-x-6 gap-y-3 bg-white border border-sky rounded-xl p-6">
+        <dt class="text-navy/70">ชื่อ-สกุล</dt><dd class="font-medium">ณัฎฐธิดา ญาติรักษ์</dd>
+        <dt class="text-navy/70">สถานศึกษา</dt><dd class="font-medium">โรงเรียนเตรียมอุดมศึกษาพัฒนาการรัชดา</dd>
+        <dt class="text-navy/70">ระดับชั้น</dt><dd class="font-medium">มัธยมศึกษาตอนปลาย</dd>
+        <dt class="text-navy/70">เกรดเฉลี่ยสะสม (GPAX)</dt><dd class="font-medium">X.XX</dd>
+        <dt class="text-navy/70">คณะ/สาขาเป้าหมาย</dt><dd class="font-medium">[ชื่อคณะ/สาขาเป้าหมาย]</dd>
+      </dl>
+      <p class="mt-6 max-w-prose leading-relaxed text-ink/80">ดิฉันชอบตั้งคำถามกับสิ่งรอบตัวและลงมือหาคำตอบด้วยตัวเอง ทั้งในห้องเรียน ห้องปฏิบัติการ และกิจกรรมนอกหลักสูตร ที่ผ่านมาได้ทำโครงงานทั้งด้านวิทยาศาสตร์และสังคม รวมถึงงานสร้างสรรค์ ซึ่งช่วยให้เรียนรู้การทำงานเป็นทีมและการสื่อสารกับผู้อื่น</p>
+    </div>
+  </section>
+
+  <!-- ===== การศึกษา ===== -->
+  <section class="mt-16">
+    <h2 class="font-serif font-bold text-2xl md:text-3xl">การศึกษา</h2>
+    <ol class="mt-6 border-l-2 border-sky ml-2 space-y-6">
+      <li class="pl-6 relative">
+        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gold border-2 border-mist" aria-hidden="true"></span>
+        <p class="text-sm text-navy/70">พ.ศ. 25XX – ปัจจุบัน</p>
+        <p class="font-semibold">โรงเรียนเตรียมอุดมศึกษาพัฒนาการรัชดา</p>
+        <p class="text-ink/70">ระดับมัธยมศึกษาตอนปลาย แผนการเรียน [ระบุแผนการเรียน]</p>
+      </li>
+      <li class="pl-6 relative">
+        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy border-2 border-mist" aria-hidden="true"></span>
+        <p class="text-sm text-navy/70">พ.ศ. 25XX – 25XX</p>
+        <p class="font-semibold">[ชื่อโรงเรียนมัธยมศึกษาตอนต้น]</p>
+        <p class="text-ink/70">ระดับมัธยมศึกษาตอนต้น</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== Statement of Purpose ===== -->
+  <section class="mt-16 bg-white border border-sky rounded-xl p-6 md:p-10">
+    <h2 class="font-serif font-bold text-2xl md:text-3xl">Statement of Purpose</h2>
+    <div class="mt-5 max-w-prose font-serif leading-loose text-ink/90 space-y-4">
+      <p>ดิฉันเริ่มสนใจสาขานี้จากการได้ลงมือทำโครงงานที่เริ่มจากคำถามเล็กๆ ในชีวิตประจำวัน แล้วค่อยๆ ขยายเป็นการทดลองและการวิเคราะห์ที่จริงจังขึ้น ประสบการณ์นั้นทำให้เห็นว่าความรู้ในห้องเรียนสามารถนำไปแก้ปัญหาจริงได้</p>
+      <p>ระหว่างเรียนมัธยมปลาย ดิฉันฝึกทั้งการค้นคว้า การเขียนรายงาน และการนำเสนอ รวมถึงเข้าร่วมกิจกรรมจิตอาสาและค่ายวิชาการ ซึ่งสอนให้รับฟังความเห็นต่างและทำงานร่วมกับคนหลากหลาย</p>
+      <p>ดิฉันตั้งใจเข้าศึกษาต่อใน [ชื่อคณะ/สาขาเป้าหมาย] เพื่อต่อยอดความสนใจนี้ให้เป็นความรู้และทักษะที่นำไปใช้ประโยชน์กับสังคมได้ในอนาคต</p>
+    </div>
+  </section>
+
+  <!-- ===== ทักษะ ===== -->
+  <section class="mt-16">
+    <h2 class="font-serif font-bold text-2xl md:text-3xl">ทักษะความสามารถ</h2>
+    <ul class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <li class="flex gap-4 bg-white border border-sky rounded-xl p-4"><span class="shrink-0 w-12 h-12 rounded-full bg-sky grid place-items-center text-2xl" aria-hidden="true">🔬</span><div><p class="font-semibold">การทดลองวิทยาศาสตร์</p><p class="text-sm text-ink/70">ออกแบบการทดลองและบันทึกผลอย่างเป็นระบบ</p></div></li>
+      <li class="flex gap-4 bg-white border border-sky rounded-xl p-4"><span class="shrink-0 w-12 h-12 rounded-full bg-sky grid place-items-center text-2xl" aria-hidden="true">📊</span><div><p class="font-semibold">การวิเคราะห์ข้อมูล</p><p class="text-sm text-ink/70">ใช้ Excel และสถิติเบื้องต้นสรุปผล</p></div></li>
+      <li class="flex gap-4 bg-white border border-sky rounded-xl p-4"><span class="shrink-0 w-12 h-12 rounded-full bg-sky grid place-items-center text-2xl" aria-hidden="true">✍️</span><div><p class="font-semibold">การเขียนและเล่าเรื่อง</p><p class="text-sm text-ink/70">เขียนรายงานและบทความให้เข้าใจง่าย</p></div></li>
+      <li class="flex gap-4 bg-white border border-sky rounded-xl p-4"><span class="shrink-0 w-12 h-12 rounded-full bg-sky grid place-items-center text-2xl" aria-hidden="true">🗣️</span><div><p class="font-semibold">ภาษาอังกฤษ</p><p class="text-sm text-ink/70">อ่านงานวิชาการและนำเสนอเป็นภาษาอังกฤษ</p></div></li>
+      <li class="flex gap-4 bg-white border border-sky rounded-xl p-4"><span class="shrink-0 w-12 h-12 rounded-full bg-sky grid place-items-center text-2xl" aria-hidden="true">🎨</span><div><p class="font-semibold">การออกแบบสร้างสรรค์</p><p class="text-sm text-ink/70">ออกแบบโปสเตอร์และสื่อนำเสนอ</p></div></li>
+      <li class="flex gap-4 bg-white border border-sky rounded-xl p-4"><span class="shrink-0 w-12 h-12 rounded-full bg-sky grid place-items-center text-2xl" aria-hidden="true">🤝</span><div><p class="font-semibold">การทำงานเป็นทีม</p><p class="text-sm text-ink/70">แบ่งงาน ประสานงาน และรับฟังเพื่อนร่วมทีม</p></div></li>
+    </ul>
+  </section>
+</main>
+
+<!-- ===== FOOTER (เหมือนกันทุกหน้า) ===== -->
+<footer class="bg-ink text-white/80 mt-20">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid gap-6 md:grid-cols-3 text-sm">
+    <div>
+      <p class="font-serif text-white text-lg font-bold">ณัฎฐธิดา ญาติรักษ์</p>
+      <p class="mt-1">โรงเรียนเตรียมอุดมศึกษาพัฒนาการรัชดา</p>
+    </div>
+    <ul class="grid grid-cols-2 gap-1 content-start">
+      <li><a class="hover:text-gold" href="index.html">หน้าแรก</a></li>
+      <li><a class="hover:text-gold" href="about.html">ประวัติ</a></li>
+      <li><a class="hover:text-gold" href="projects.html">ผลงาน</a></li>
+      <li><a class="hover:text-gold" href="activities.html">กิจกรรม</a></li>
+      <li><a class="hover:text-gold" href="contact.html">ติดต่อ</a></li>
+    </ul>
+    <p class="md:text-right">Portfolio เพื่อประกอบการสมัครเข้าศึกษาต่อ<br>© 2569 ณัฎฐธิดา ญาติรักษ์</p>
+  </div>
+</footer>
+
+<script>
+const mb = document.getElementById('menuBtn'), mn = document.getElementById('menu');
+mb.addEventListener('click', () => { const hidden = mn.classList.toggle('hidden'); mb.setAttribute('aria-expanded', String(!hidden)); });
+</script>
+</body>
+</html>
